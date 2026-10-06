@@ -29,27 +29,27 @@ CausalSplit-VQA has the following key contributions:
 
 1. **Question-conditioned minimal representation learning**  
    - Learns a compact visual representation $Z_{\min}$ conditioned on the current clinical question.  
-   - Unlike token selection, \(Z_{\min}\) is formed using learned latent queries that can aggregate information from multiple original image regions.
+   - Unlike token selection, $(Z_{\min}$ is formed using learned latent queries that can aggregate information from multiple original image regions.
 
 2. **Question-guided grounding and counterfactual analysis**  
    - Identifies question-relevant visual regions.  
    - Uses target and matched-control feature interventions to evaluate whether grounded visual evidence influences the VQA prediction.
 
 3. **Minimal Causal Sufficiency Representation (MCSR)**  
-   - Compresses the full visual representation \(Z \in \mathbb{R}^{196 \times 384}\) into a small number of learned latent tokens.  
+   - Compresses the full visual representation $Z \in \mathbb{R}^{196 \times 384}\$ into a small number of learned latent tokens.  
    - Uses sufficiency, minimality, and causal objectives to retain task-relevant information.
 
 4. **Explicit representation verification**  
-   - Evaluates whether \(Z_{\min}\) preserves prediction behavior.  
+   - Evaluates whether $Z_{\min}$ preserves prediction behavior.  
    - Performs source-evidence necessity analysis by removing high-attention source tokens and comparing their effects with random and low-attention controls.
 
 5. **Communication-efficient SplitFed Med-VQA**  
-   - Transmits only \(Z_{\min}\) and the question embedding instead of the full visual feature sequence.  
+   - Transmits only $Z_{\min}$ and the question embedding instead of the full visual feature sequence.  
    - Uses local server-side VQA training followed by sample-weighted FedAvg.
 
 6. **Representation-level privacy and question-specificity analysis**  
-   - Evaluates reconstruction leakage from Full-\(Z\) and \(Z_{\min}\).  
-   - Studies whether \(Z_{\min}\) changes appropriately when the question changes while the image remains fixed.
+   - Evaluates reconstruction leakage from Full-$Z$ and $Z_{\min}$.  
+   - Studies whether $Z_{\min}$ changes appropriately when the question changes while the image remains fixed.
 
 7. **Evaluation on three Med-VQA datasets**  
    - SLAKE  
@@ -120,9 +120,7 @@ A high-level overview of the framework is shown below:
 
 A frozen ViT-S/16 image encoder produces
 
-\[
-Z \in \mathbb{R}^{196 \times 384}
-\]
+$Z \in \mathbb{R}^{196 \times 384}$
 
 and a frozen DistilBERT encoder generates the question representation.
 
@@ -144,9 +142,7 @@ Prediction changes are used to estimate the influence of the intervened visual e
 
 The MCSR module learns
 
-\[
-Z_{\min} \in \mathbb{R}^{K \times 384}
-\]
+$Z_{\min} \in \mathbb{R}^{K \times 384}$
 
 using learned question-conditioned latent queries.
 
@@ -154,7 +150,7 @@ Instead of directly selecting original image patches, each latent token can aggr
 
 The MCSR objective is
 
-\[
+$
 \mathcal{L}_{\mathrm{MCSR}}
 =
 \mathcal{L}_{\mathrm{suf}}
@@ -162,7 +158,7 @@ The MCSR objective is
 \lambda_{\mathrm{min}}\mathcal{L}_{\mathrm{min}}
 +
 \lambda_{\mathrm{causal}}\mathcal{L}_{\mathrm{causal}}.
-\]
+$
 
 ### Stage 5: Server-Side VQA Reasoning
 
@@ -172,13 +168,13 @@ The compact visual representation \(Z_{\min}\) is fused with the question embedd
 
 Each SplitFed client trains a local copy of the server-side model using
 
-\[
+$
 \mathcal{L}_{\mathrm{server}}
 =
 \mathcal{L}_{\mathrm{CE}}
 +
 \lambda_{\mathrm{kd}}\mathcal{L}_{\mathrm{kd}},
-\]
+$
 
 where knowledge distillation is optionally used.
 
@@ -186,13 +182,13 @@ where knowledge distillation is optionally used.
 
 After local optimization, server-side model updates are aggregated with sample-weighted FedAvg:
 
-\[
+$
 \theta^{t+1}
 =
 \sum_{k=1}^{K_c}
 \frac{N_k}{\sum_j N_j}
 \theta_k^{t+1}.
-\]
+$
 
 The updated global model is then broadcast for the next communication round.
 

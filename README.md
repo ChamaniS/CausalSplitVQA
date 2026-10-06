@@ -453,30 +453,25 @@ Test Accuracy = mean ± sample standard deviation over 10 seeds
 
 ## References
 
-[1] B. Liu, L.-M. Zhan, L. Xu, L. Ma, Y. Yang, and X.-M. Wu,  
-**"SLAKE: A Semantically-Labeled Knowledge-Enhanced Dataset for Medical Visual Question Answering,"**  
+[1] B. Liu, L.-M. Zhan, L. Xu, L. Ma, Y. Yang, and X.-M. Wu,  **"SLAKE: A Semantically-Labeled Knowledge-Enhanced Dataset for Medical Visual Question Answering,"**  
 in *Proc. IEEE Int. Symp. Biomed. Imag. (ISBI)*, 2021, pp. 1650-1654.
 
-[2] J. J. Lau, S. Gayen, A. Ben Abacha, and D. Demner-Fushman,  
-**"A Dataset of Clinically Generated Visual Questions and Answers About Radiology Images,"**  
+[2] J. J. Lau, S. Gayen, A. Ben Abacha, and D. Demner-Fushman,  **"A Dataset of Clinically Generated Visual Questions and Answers About Radiology Images,"**  
 *Scientific Data*, vol. 5, no. 1, 2018.
 
-[3] X. He, Y. Zhang, L. Mou, E. Xing, and P. Xie,  
-**"Towards Visual Question Answering on Pathology Images,"**  
+[3] X. He, Y. Zhang, L. Mou, E. Xing, and P. Xie, **"Towards Visual Question Answering on Pathology Images,"**  
 in *Proc. ACL-IJCNLP*, 2021, pp. 708-718.
 
-[4] B. McMahan, E. Moore, D. Ramage, S. Hampson, and B. Aguera y Arcas,  
-**"Communication-Efficient Learning of Deep Networks from Decentralized Data,"**  
+[4] B. McMahan, E. Moore, D. Ramage, S. Hampson, and B. Aguera y Arcas, **"Communication-Efficient Learning of Deep Networks from Decentralized Data,"**  
 in *Proc. Artif. Intell. Statist. (AISTATS)*, 2017, pp. 1273-1282.
 
-[5] C. Thapa, M. A. P. Chamikara, S. Camtepe, and L. Sun,  
-**"SplitFed: When Federated Learning Meets Split Learning,"**  
+[5] C. Thapa, M. A. P. Chamikara, S. Camtepe, and L. Sun, **"SplitFed: When Federated Learning Meets Split Learning,"**  
 in *Proc. AAAI Conf. Artif. Intell.*, vol. 36, no. 8, 2022, pp. 8485-8493.
 
-[6] FedLite reference used for the activation-compression baseline.
+[6] Jianyu Wang et al., **Fedlite: A scalable approach for federated learning on resource-constrained clients,** arXiv preprint
+arXiv:2201.11865, 2022.
 
-[7] J. Shao and J. Zhang,  
-**"BottleNet++: An End-to-End Approach for Feature Compression in Device-Edge Co-Inference Systems,"**  
+[7] J. Shao and J. Zhang, **"BottleNet++: An End-to-End Approach for Feature Compression in Device-Edge Co-Inference Systems,"**  
 in *Proc. IEEE Int. Conf. Commun. Workshops (ICC Workshops)*, 2020.
 
 ---

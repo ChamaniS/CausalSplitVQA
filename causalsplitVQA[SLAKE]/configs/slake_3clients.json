@@ -1,0 +1,44 @@
+{
+  "seed": 42,
+  "num_clients": 3,
+  "partition": {
+    "primary": "modality_skew",
+    "compare_with": "iid",
+    "split_unit": "img_id",
+    "dominant_modalities": [
+      "X-Ray",
+      "CT",
+      "MRI"
+    ],
+    "note": "Use soft modality skew, not pure single-modality clients."
+  },
+  "data": {
+    "language": "en",
+    "start_with_closed_questions": true,
+    "image_size": 224
+  },
+  "model": {
+    "vision_encoder": "vit_small_patch16_224",
+    "freeze_vision": true,
+    "question_encoder": "distilbert-base-uncased",
+    "freeze_question_encoder": true,
+    "question_dim": 768,
+    "proxy_hidden_dim": 256,
+    "num_closed_classes": 2,
+    "server_hidden_dim": 384
+  },
+  "cps": {
+    "alpha": 0.7,
+    "beta": 0.3,
+    "high_threshold": 0.7,
+    "medium_threshold": 0.35,
+    "group_size": 8
+  },
+  "loss_weights": {
+    "ground": 1.0,
+    "target": 0.5,
+    "control": 0.5,
+    "budget": 0.05,
+    "proxy": 0.2
+  }
+}

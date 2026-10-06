@@ -28,7 +28,7 @@ Experiments on **SLAKE, VQA-RAD, and PathVQA** show that CausalSplit-VQA substan
 CausalSplit-VQA has the following key contributions:
 
 1. **Question-conditioned minimal representation learning**  
-   - Learns a compact visual representation \(Z_{\min}\) conditioned on the current clinical question.  
+   - Learns a compact visual representation $Z_{\min}$ conditioned on the current clinical question.  
    - Unlike token selection, \(Z_{\min}\) is formed using learned latent queries that can aggregate information from multiple original image regions.
 
 2. **Question-guided grounding and counterfactual analysis**  
@@ -304,29 +304,21 @@ CausalSplit-VQA substantially reduces the transmitted visual representation comp
 
 For SLAKE and PathVQA, \(K=1\) corresponds to
 
-\[
-1 \times 384
-\]
+[1 x 384]
 
 float32 values, requiring only
 
-\[
-1.50 \text{ KiB/sample}
-\]
+[1.50 x KiB/sample]
 
 for the visual representation, compared with
 
-\[
-294 \text{ KiB/sample}
-\]
+[294 x KiB/sample]
 
 for Full-\(Z\).
 
 For VQA-RAD, \(K=4\) corresponds to
 
-\[
-6.00 \text{ KiB/sample}.
-\]
+[6.00 x KiB/sample]
 
 Across the three datasets, CausalSplit-VQA achieves a strong accuracy-communication trade-off. It outperforms the communication-efficient FedLite and BottleNet++ baselines on SLAKE and PathVQA, while remaining competitive on VQA-RAD.
 
@@ -335,21 +327,18 @@ The detailed results are available in the `Results_Summary` folder.
 ---
 
 ## Ablation Studies
-
 We perform several ablation studies to isolate the effects of different components and representation choices.
 
 ### Split-Point Feature Transmission Ablation
 
 We compare:
-
 - Full visual features
 - Random features
 - Grounding-based features
 - Generic compression bottleneck
-- Proposed \(Z_{\min}\)
+- Proposed Z_{\min}
 
 ### Latent-Budget Analysis
-
 Different values of \(K\) are evaluated to study the relationship between representation size and VQA performance.
 
 For VQA-RAD, we evaluate:
@@ -477,9 +466,7 @@ in *Proc. IEEE Int. Conf. Commun. Workshops (ICC Workshops)*, 2020.
 ---
 
 ## Citation
-
 If you find this project useful in your research, please cite our paper:
-
 ```bibtex
 @inproceedings{CausalSplitVQA_Shiranthika_2027,
   title     = {Minimal Yet Sufficient: CausalSplit-VQA for Privacy-Preserving Split Federated Medical VQA},
@@ -492,5 +479,4 @@ If you find this project useful in your research, please cite our paper:
 ---
 
 ## License
-
 This repository is intended for academic and research use. Please refer to the licenses of the individual datasets and pretrained models before redistribution or commercial use.

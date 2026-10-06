@@ -160,7 +160,7 @@ The compact visual representation $Z_{\min}$ is fused with the question embeddin
 
 Each SplitFed client trains a local copy of the server-side model using
 
-$\mathcal{L}_{\mathrm{server}}=\mathcal{L}_{\mathrm{CE}}+\lambda_{\mathrm{kd}}\mathcal{L}_{\mathrm{kd}}$
+$$ \mathcal{L}_{\mathrm{server}}=\mathcal{L}_{\mathrm{CE}}+\lambda_{\mathrm{kd}}\mathcal{L}_{\mathrm{kd}} $$
 
 where knowledge distillation is optionally used.
 
@@ -168,7 +168,13 @@ where knowledge distillation is optionally used.
 
 After local optimization, server-side model updates are aggregated with sample-weighted FedAvg:
 
-$ \theta^{t+1}= \sum_{k=1}^{K_c} \frac{N_k}{\sum_j N_j} \theta_k^{t+1}.$
+$$
+\theta^{t+1}
+=
+\sum_{k=1}^{K_c}
+\frac{N_k}{\sum_j N_j}
+\theta_k^{t+1}
+$$
 
 The updated global model is then broadcast for the next communication round.
 ---

@@ -277,7 +277,7 @@ The main evaluation dimensions include:
 
 CausalSplit-VQA substantially reduces the transmitted visual representation compared with the full \(196\)-token ViT feature sequence.
 
-For SLAKE and PathVQA, \(K=1\) corresponds to
+For SLAKE and PathVQA, $K=1$ corresponds to
 
 [1 x 384]
 
@@ -289,9 +289,9 @@ for the visual representation, compared with
 
 [294 x KiB/sample]
 
-for Full-\(Z\).
+for Full $Z$.
 
-For VQA-RAD, \(K=4\) corresponds to
+For VQA-RAD, $K=4$ corresponds to
 
 [6.00 x KiB/sample]
 
@@ -311,10 +311,10 @@ We compare:
 - Random features
 - Grounding-based features
 - Generic compression bottleneck
-- Proposed Z_{\min}
+- Proposed $Z_{\min}$
 
 ### Latent-Budget Analysis
-Different values of \(K\) are evaluated to study the relationship between representation size and VQA performance.
+Different values of $K$ are evaluated to study the relationship between representation size and VQA performance.
 
 For VQA-RAD, we evaluate:
 
@@ -324,7 +324,7 @@ K = 1, 2, 4, 8
 
 ### Sufficiency and Necessity Analysis
 
-We evaluate whether \(Z_{\min}\):
+We evaluate whether $Z_{\min}$:
 
 - preserves task-relevant VQA behavior,
 - depends on its source visual evidence, and
@@ -334,7 +334,7 @@ We evaluate whether \(Z_{\min}\):
 
 For the same image, we replace the original question with alternative questions and measure changes in:
 
-- \(Z_{\min}\),
+- $Z_{\min}$,
 - source attention,
 - prediction accuracy,
 - answer probability.
@@ -343,7 +343,7 @@ For the same image, we replace the original question with alternative questions 
 
 We evaluate:
 
-- image reconstruction from Full-\(Z\) and \(Z_{\min}\),
+- image reconstruction from Full $Z$ and $Z_{\min}$,
 - reconstruction MSE,
 - PSNR,
 - SSIM,

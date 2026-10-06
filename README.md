@@ -29,7 +29,7 @@ CausalSplit-VQA has the following key contributions:
 
 1. **Question-conditioned minimal representation learning**  
    - Learns a compact visual representation $Z_{\min}$ conditioned on the current clinical question.  
-   - Unlike token selection, $(Z_{\min}$ is formed using learned latent queries that can aggregate information from multiple original image regions.
+   - Unlike token selection, $Z_{\min}$ is formed using learned latent queries that can aggregate information from multiple original image regions.
 
 2. **Question-guided grounding and counterfactual analysis**  
    - Identifies question-relevant visual regions.  
@@ -48,7 +48,7 @@ CausalSplit-VQA has the following key contributions:
    - Uses local server-side VQA training followed by sample-weighted FedAvg.
 
 6. **Representation-level privacy and question-specificity analysis**  
-   - Evaluates reconstruction leakage from Full-$Z$ and $Z_{\min}$.  
+   - Evaluates reconstruction leakage from Full $Z$ and $Z_{\min}$.  
    - Studies whether $Z_{\min}$ changes appropriately when the question changes while the image remains fixed.
 
 7. **Evaluation on three Med-VQA datasets**  
@@ -150,31 +150,17 @@ Instead of directly selecting original image patches, each latent token can aggr
 
 The MCSR objective is
 
-$
-\mathcal{L}_{\mathrm{MCSR}}
-=
-\mathcal{L}_{\mathrm{suf}}
-+
-\lambda_{\mathrm{min}}\mathcal{L}_{\mathrm{min}}
-+
-\lambda_{\mathrm{causal}}\mathcal{L}_{\mathrm{causal}}.
-$
+$\mathcal{L}_{\mathrm{MCSR}}=\mathcal{L}_{\mathrm{suf}}+\lambda_{\mathrm{min}}\mathcal{L}_{\mathrm{min}}+\lambda_{\mathrm{causal}}\mathcal{L}_{\mathrm{causal}}$
 
 ### Stage 5: Server-Side VQA Reasoning
 
-The compact visual representation \(Z_{\min}\) is fused with the question embedding and passed to the server-side VQA model.
+The compact visual representation $Z_{\min}$ is fused with the question embedding and passed to the server-side VQA model.
 
 ### Stage 6: Local Server Training
 
 Each SplitFed client trains a local copy of the server-side model using
 
-$
-\mathcal{L}_{\mathrm{server}}
-=
-\mathcal{L}_{\mathrm{CE}}
-+
-\lambda_{\mathrm{kd}}\mathcal{L}_{\mathrm{kd}},
-$
+$\mathcal{L}_{\mathrm{server}}=\mathcal{L}_{\mathrm{CE}}+\lambda_{\mathrm{kd}}\mathcal{L}_{\mathrm{kd}}$
 
 where knowledge distillation is optionally used.
 
@@ -182,16 +168,9 @@ where knowledge distillation is optionally used.
 
 After local optimization, server-side model updates are aggregated with sample-weighted FedAvg:
 
-$
-\theta^{t+1}
-=
-\sum_{k=1}^{K_c}
-\frac{N_k}{\sum_j N_j}
-\theta_k^{t+1}.
-$
+$ \theta^{t+1}= \sum_{k=1}^{K_c} \frac{N_k}{\sum_j N_j} \theta_k^{t+1}.$
 
 The updated global model is then broadcast for the next communication round.
-
 ---
 
 ## SplitFed Client Partitions

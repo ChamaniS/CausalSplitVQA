@@ -150,7 +150,7 @@ Instead of directly selecting original image patches, each latent token can aggr
 
 The MCSR objective is
 
-$\mathcal{L}_{\mathrm{MCSR}}=\mathcal{L}_{\mathrm{suf}}+\lambda_{\mathrm{min}}\mathcal{L}_{\mathrm{min}}+\lambda_{\mathrm{causal}}\mathcal{L}_{\mathrm{causal}}$
+$$ \mathcal{L}_{\mathrm{MCSR}}=\mathcal{L}_{\mathrm{suf}}+\lambda_{\mathrm{min}}\mathcal{L}_{\mathrm{min}}+\lambda_{\mathrm{causal}}\mathcal{L}_{\mathrm{causal}} $$
 
 ### Stage 5: Server-Side VQA Reasoning
 

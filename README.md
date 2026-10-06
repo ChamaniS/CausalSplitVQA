@@ -168,13 +168,7 @@ where knowledge distillation is optionally used.
 
 After local optimization, server-side model updates are aggregated with sample-weighted FedAvg:
 
-$$
-\theta^{t+1}
-=
-\sum_{k=1}^{K_c}
-\frac{N_k}{\sum_j N_j}
-\theta_k^{t+1}
-$$
+$$ \theta^{t+1} = \sum_{k=1}^{K_c} \frac{N_k}{\sum_j N_j} \theta_k^{t+1} $$
 
 The updated global model is then broadcast for the next communication round.
 ---
